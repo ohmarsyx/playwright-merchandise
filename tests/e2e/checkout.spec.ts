@@ -23,13 +23,13 @@ test("user can add item to cart and checkout successful", async ({ page }) => {
   await test.step("add item to cart", async () => {
     await product.addItemTocart(0);
     await cart.clickCartButton();
-    await cart.checkingItemInCartIsCorrectWith("0000000001", "79.69");
+    await cart.expectItemInCart("0000000001", "79.69");
   });
 
   await test.step("checkout item in cart", async () => {
     await checkout.clickCheckoutButton();
     await checkout.fillCheckoutForm("Suphachai", "Yarasai", "ohmmy@mailinator.com", "10000");
-    await checkout.summaryCheckingWith(79.69, 0, 5.58, 85.27);
+    await checkout.expectSummary(79.69, 0, 5.58, 85.27);
   });
 
   await test.step("confirm payment and show thank you message", async () => {
@@ -61,13 +61,13 @@ test("user can add item in second page to cart and checkout successful", async (
   await test.step("add item to cart", async () => {
     await product.addItemTocart(1);
     await cart.clickCartButton();
-    await cart.checkingItemInCartIsCorrectWith("0000000012", "18.96");
+    await cart.expectItemInCart("0000000012", "18.96");
   });
 
   await test.step("checkout item in cart", async () => {
     await checkout.clickCheckoutButton();
     await checkout.fillCheckoutForm("Suphachai", "Yarasai", "ohmmy@mailinator.com", "10000");
-    await checkout.summaryCheckingWith(18.96, 0, 1.33, 20.29);
+    await checkout.expectSummary(18.96, 0, 1.33, 20.29);
   });
 
   await test.step("confirm payment and show thank you message", async () => {

@@ -37,7 +37,7 @@ export class CheckoutPage {
     await this.zipcodeField.fill(zipcode);
   };
 
-  summaryCheckingWith = async (
+  expectSummary = async (
     subtotal: number,
     fee: number,
     vat: number,

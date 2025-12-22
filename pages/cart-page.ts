@@ -17,7 +17,7 @@ export class CartPage {
     await this.cartButton.click();
   };
 
-  checkingItemInCartIsCorrectWith = async (sku: string, price: string) => {
+  expectItemInCart = async (sku: string, price: string) => {
       await expect(this.skuText).toContainText(sku);
       await expect(this.subtotalPriceContainer).toContainText(`Subtotal: ${price}THB`);
   };
