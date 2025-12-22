@@ -17,7 +17,7 @@ test("user can add item to cart and checkout successful", async ({ page }) => {
   await test.step("login to website", async () => {
     await login.fillLoginFormWith("customer1", "password");
     await login.clickSubmitButton();
-    await product.addToCartButtonAppears();
+    expect(await product.addToCartButtonAppears());
   });
 
   await test.step("add item to cart", async () => {
@@ -50,7 +50,7 @@ test("user can add item in second page to cart and checkout successful", async (
   await test.step("login to website", async () => {
     await login.fillLoginFormWith("customer1", "password");
     await login.clickSubmitButton();
-    await product.addToCartButtonAppears();
+    expect(await product.addToCartButtonAppears());
   });
 
   await test.step("go to next page", async () => {

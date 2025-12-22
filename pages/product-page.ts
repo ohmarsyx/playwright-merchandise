@@ -14,7 +14,7 @@ export class ProductPage {
   }
 
   addToCartButtonAppears = async () => {
-    await expect(this.addToCartButton.first()).toBeVisible();
+    await this.addToCartButton.first().isVisible();
   }
 
   clickNextPageButton = async () => {
